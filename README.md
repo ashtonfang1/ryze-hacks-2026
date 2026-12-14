@@ -207,7 +207,11 @@ Paste these into the Devpost form.
 
 **Video**
 
-`submission/cognipace-demo.mp4` — 3:00, 1920 × 1080. A real recording of the app: an animated title card, a voice track, a quiet music bed, captions, a chapter rail, highlight rings on each key element, page wipes and a closing card. Upload it to YouTube or Vimeo and paste the link into Devpost.
+`submission/cognipace-demo.mp4` — 3:00, 1920 × 1080, 8.6 MB. A real recording of the app: an animated title card, a voice track, a quiet music bed, captions, a chapter rail, highlight rings on each key element, page wipes and a closing card.
+
+Watch it in the repo: https://github.com/ashtonfang1/ryze-hacks-2026/blob/main/submission/cognipace-demo.mp4
+
+For the Devpost video field, upload the same file to YouTube or Vimeo and paste that link.
 
 **Story, gallery and links**
 
@@ -226,8 +230,9 @@ node submission/demo/record.mjs                # writes raw/ and load-offset.txt
 Then cut at the clock and mux the voice. The recorder builds the title card first and only then starts its clock, so the offset it prints is the exact cut point:
 
 ```bash
-TRIM=$(cat submission/demo/load-offset.txt)
-ffmpeg -ss "$TRIM" -i submission/demo/raw/*.webm \
+FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")  # imageio-ffmpeg ships the binary
+TRIM=$(cat submission/demo/load-offset.txt)   # the recorder writes this
+$FF -ss "$TRIM" -i submission/demo/raw/*.webm \
   -i submission/demo/narration.wav -t 180 \
   -filter_complex "[0:v]fps=25,tpad=stop_mode=clone:stop_duration=4[v];\
 [1:a]volume=8dB,alimiter=limit=0.72:level=0[a]" \

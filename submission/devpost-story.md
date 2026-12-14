@@ -1,6 +1,6 @@
 # CogniPace — Devpost story
 
-Paste the sections below into the Devpost "About the project" box. The tag list goes into "Built with". Replace the two link placeholders before you submit.
+Paste the sections below into the Devpost "About the project" box. The tag list goes into "Built with". The code link and the video file link are live. Set `VIDEO_URL` and `DEMO_URL` before you submit.
 
 ---
 
@@ -68,7 +68,8 @@ Paste these into the "Built with" tag field:
 
 - Demo site: `DEMO_URL` — deploy `dist/` to any static host (Netlify, Cloudflare Pages, GitHub Pages).
 - Code: https://github.com/ashtonfang1/ryze-hacks-2026
-- Video: `VIDEO_URL` — upload `cognipace-demo.mp4` to YouTube or Vimeo, then paste the link.
+- Video file: https://github.com/ashtonfang1/ryze-hacks-2026/blob/main/submission/cognipace-demo.mp4
+- Video (Devpost field): `VIDEO_URL` — upload the same `cognipace-demo.mp4` to YouTube or Vimeo, then paste that link.
 
 ## Media
 
