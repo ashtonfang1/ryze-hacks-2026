@@ -1,6 +1,6 @@
 # CogniPace demo — voice script
 
-Total: 180s. Voice: en-US-AvaNeural, rate -6%.
+Total: 180s. Voice: en-US-AndrewNeural, rate -4%, pitch -2Hz.
 
 ## intro — 0s to 3s
 *On screen: title card — CogniPace, study at the energy you have, Ryze Hacks 2026.*

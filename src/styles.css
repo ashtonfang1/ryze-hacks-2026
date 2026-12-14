@@ -19,7 +19,7 @@
   --shadow-lg: 0 30px 60px -30px rgb(20 20 20 / 0.4);
 
   --scale: 1;
-  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 [data-palette='daylight'] {
@@ -1457,7 +1457,7 @@ select.input {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
-  animation: rise 0.18s var(--ease);
+  animation: rise 0.32s var(--ease);
 }
 
 .breath-wrap {
@@ -1516,7 +1516,7 @@ select.input {
   backdrop-filter: blur(3px);
   display: flex;
   justify-content: flex-end;
-  animation: fade 0.18s var(--ease);
+  animation: fade 0.3s var(--ease);
 }
 .overlay[data-align='center'] {
   justify-content: center;
@@ -1537,15 +1537,15 @@ select.input {
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
-  animation: pop 0.2s var(--ease);
+  animation: pop 0.42s var(--ease);
 }
 .modal-wide {
   width: min(680px, 100%);
 }
 @keyframes pop {
   from {
-    transform: translateY(8px) scale(0.99);
-    opacity: 0.6;
+    transform: translateY(10px) scale(0.985);
+    opacity: 0.5;
   }
 }
 
@@ -1669,7 +1669,7 @@ select.input {
   align-items: center;
   gap: 8px;
   max-width: calc(100vw - 32px);
-  animation: toast-in 0.2s var(--ease);
+  animation: toast-in 0.4s var(--ease);
 }
 @media (min-width: 980px) {
   .toast {
@@ -1769,7 +1769,7 @@ select.input {
 }
 
 .fade-in {
-  animation: rise 0.3s var(--ease);
+  animation: rise 0.5s var(--ease);
 }
 @keyframes rise {
   from {
@@ -2552,7 +2552,7 @@ section[id] {
   border-bottom: 0;
   border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   box-shadow: var(--shadow-lg);
-  animation: rise 0.2s var(--ease);
+  animation: rise 0.34s var(--ease);
 }
 .menu-list {
   display: flex;

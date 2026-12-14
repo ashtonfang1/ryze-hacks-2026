@@ -12,6 +12,7 @@ import math
 import os
 import subprocess
 import sys
+import time
 import wave
 from array import array
 
@@ -20,8 +21,9 @@ import imageio_ffmpeg
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 HERE = os.path.dirname(os.path.abspath(__file__))
 AUDIO_DIR = os.path.join(HERE, "audio")
-VOICE = "en-US-AvaNeural"
-RATE = "-6%"
+VOICE = "en-US-AndrewNeural"
+RATE = "-4%"
+PITCH = "-2Hz"
 SR = 24000
 
 SEGMENTS = [
@@ -131,26 +133,36 @@ SEGMENTS = [
 ]
 
 LEAD_IN = 0.7
-GAP = 0.35
+GAP = 0.42
 LOOP = 32.0
 
 
 def tts(text: str, path: str) -> None:
-    subprocess.run(
-        [
-            sys.executable,
-            "-m",
-            "edge_tts",
-            "--voice",
-            VOICE,
-            f"--rate={RATE}",
-            "--text",
-            text,
-            "--write-media",
-            path,
-        ],
-        check=True,
-    )
+    """Synthesize one line. Edge TTS drops connections now and then, so retry."""
+    last = ""
+    for attempt in range(4):
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "edge_tts",
+                "--voice",
+                VOICE,
+                f"--rate={RATE}",
+                f"--pitch={PITCH}",
+                "--text",
+                text,
+                "--write-media",
+                path,
+            ],
+            capture_output=True,
+            text=True,
+        )
+        if result.returncode == 0 and os.path.exists(path) and os.path.getsize(path) > 0:
+            return
+        last = (result.stderr or "").strip().splitlines()[-1] if result.stderr else "no output"
+        time.sleep(1.5 * (attempt + 1))
+    raise RuntimeError(f"edge-tts failed for {text!r}: {last}")
 
 
 def to_wav(src: str, dst: str) -> None:
@@ -332,7 +344,7 @@ def main() -> None:
     with open(os.path.join(HERE, "timeline.json"), "w", encoding="utf-8") as handle:
         json.dump({"total": total, "segments": timeline}, handle, indent=2)
 
-    script = ["# CogniPace demo — voice script", "", f"Total: {total}s. Voice: {VOICE}, rate {RATE}.", ""]
+    script = ["# CogniPace demo — voice script", "", f"Total: {total}s. Voice: {VOICE}, rate {RATE}, pitch {PITCH}.", ""]
     for segment in timeline:
         script.append(f"## {segment['id']} — {segment['start']:.0f}s to {segment['end']:.0f}s")
         if segment["caption"]:
