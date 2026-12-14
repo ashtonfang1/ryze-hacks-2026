@@ -1,0 +1,238 @@
+{
+  "total": 180,
+  "segments": [
+    {
+      "id": "intro",
+      "start": 0.0,
+      "end": 3.0,
+      "duration": 3,
+      "caption": null,
+      "lines": []
+    },
+    {
+      "id": "setup",
+      "start": 3.0,
+      "end": 18.0,
+      "duration": 15,
+      "caption": null,
+      "lines": [
+        {
+          "text": "Most study apps are built for a student at a hundred percent.",
+          "start": 3.7,
+          "end": 7.64
+        },
+        {
+          "text": "Real students open one at thirty. After school. After a shift.",
+          "start": 7.99,
+          "end": 13.36
+        },
+        {
+          "text": "Then they close the tab, and the app calls it a broken streak.",
+          "start": 13.71,
+          "end": 17.53
+        }
+      ]
+    },
+    {
+      "id": "pace",
+      "start": 18.0,
+      "end": 33.0,
+      "duration": 15,
+      "caption": null,
+      "lines": [
+        {
+          "text": "CogniPace asks one question first. How much energy do you have?",
+          "start": 18.7,
+          "end": 23.64
+        },
+        {
+          "text": "It changes the card, the check, and the sprint. Never the idea.",
+          "start": 23.99,
+          "end": 29.08
+        }
+      ]
+    },
+    {
+      "id": "today",
+      "start": 33.0,
+      "end": 54.0,
+      "duration": 21,
+      "caption": "One real minute counts as a full day.",
+      "lines": [
+        {
+          "text": "Today starts with a floor, not a dashboard.",
+          "start": 33.7,
+          "end": 36.87
+        },
+        {
+          "text": "One real minute, or one check, is a complete day.",
+          "start": 37.22,
+          "end": 41.01
+        },
+        {
+          "text": "The daily goal is an aim, not a debt.",
+          "start": 41.36,
+          "end": 44.58
+        }
+      ]
+    },
+    {
+      "id": "breath",
+      "start": 54.0,
+      "end": 71.0,
+      "duration": 17,
+      "caption": "The whole idea. One sentence.",
+      "lines": [
+        {
+          "text": "This is the floor. One sentence, and your place stays.",
+          "start": 54.7,
+          "end": 58.83
+        },
+        {
+          "text": "Unfold it when you have more in you.",
+          "start": 59.18,
+          "end": 61.41
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "start": 71.0,
+      "end": 102.0,
+      "duration": 31,
+      "caption": "The drawing carries the mechanism.",
+      "lines": [
+        {
+          "text": "Every preset concept has a hand-drawn idea map, so the page can say less.",
+          "start": 71.7,
+          "end": 76.96
+        },
+        {
+          "text": "Glucose in, two pyruvate out, and two ATP banked. The drawing carries the mechanism.",
+          "start": 77.31,
+          "end": 84.03
+        },
+        {
+          "text": "Tap a key term for plain words.",
+          "start": 84.38,
+          "end": 87.04
+        },
+        {
+          "text": "And the card keeps the same exam words at every depth.",
+          "start": 91.04,
+          "end": 95.07
+        },
+        {
+          "text": "Your note stays private on this device.",
+          "start": 98.27,
+          "end": 100.91
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "start": 102.0,
+      "end": 127.0,
+      "duration": 25,
+      "caption": null,
+      "lines": [
+        {
+          "text": "At low energy, the check gives two choices, not four.",
+          "start": 102.7,
+          "end": 106.78
+        },
+        {
+          "text": "A miss does not reset you. It comes back in ten minutes.",
+          "start": 107.13,
+          "end": 111.55
+        },
+        {
+          "text": "A right answer moves the idea one step further out.",
+          "start": 118.05,
+          "end": 121.72
+        }
+      ]
+    },
+    {
+      "id": "counts",
+      "start": 127.0,
+      "end": 139.0,
+      "duration": 12,
+      "caption": "One check made today count.",
+      "lines": [
+        {
+          "text": "One check just made today count.",
+          "start": 127.7,
+          "end": 129.98
+        },
+        {
+          "text": "The rest of the plan is extra.",
+          "start": 130.33,
+          "end": 132.66
+        },
+        {
+          "text": "The review queue already knows what is due.",
+          "start": 133.01,
+          "end": 135.84
+        }
+      ]
+    },
+    {
+      "id": "progress",
+      "start": 139.0,
+      "end": 151.0,
+      "duration": 12,
+      "caption": "Evidence, not a score.",
+      "lines": [
+        {
+          "text": "Progress shows floor days, your checks, and what comes back this week.",
+          "start": 139.7,
+          "end": 144.6
+        },
+        {
+          "text": "No score to protect. Just evidence.",
+          "start": 144.95,
+          "end": 148.33
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "start": 151.0,
+      "end": 165.0,
+      "duration": 14,
+      "caption": "Search everything with Control K.",
+      "lines": [
+        {
+          "text": "Press Control K. Any concept, any page, or a word from your notes.",
+          "start": 151.7,
+          "end": 157.24
+        },
+        {
+          "text": "Every result is a real link.",
+          "start": 159.84,
+          "end": 162.27
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "start": 165.0,
+      "end": 180.0,
+      "duration": 15,
+      "caption": null,
+      "lines": [
+        {
+          "text": "No account. No server. It works offline.",
+          "start": 165.7,
+          "end": 169.76
+        },
+        {
+          "text": "CogniPace. Study at the energy you have.",
+          "start": 170.11,
+          "end": 173.54
+        }
+      ]
+    }
+  ]
+}
