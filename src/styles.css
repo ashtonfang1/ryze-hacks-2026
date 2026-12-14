@@ -1516,7 +1516,7 @@ select.input {
   backdrop-filter: blur(3px);
   display: flex;
   justify-content: flex-end;
-  animation: fade 0.3s var(--ease);
+  animation: fade 0.42s var(--ease);
 }
 .overlay[data-align='center'] {
   justify-content: center;
@@ -1537,7 +1537,7 @@ select.input {
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
-  animation: pop 0.42s var(--ease);
+  animation: pop 0.45s var(--ease);
 }
 .modal-wide {
   width: min(680px, 100%);

@@ -207,7 +207,7 @@ Paste these into the Devpost form.
 
 **Video**
 
-`submission/cognipace-demo.mp4` — 3:00, 1920 × 1080, 8.5 MB. A real recording of the app: an animated title card, a calm voice track, a quiet music bed, captions, a chapter rail, soft warm rings on each key element, slow cream page wipes and a closing card.
+`submission/cognipace-demo.mp4` — 3:00, 1920 × 1080, 9.7 MB. A real recording of the app: an animated title card, a calm voice track, a quiet music bed, captions, a chapter rail, soft warm rings on each key element, slow cream page wipes and a closing card.
 
 Watch it in the repo: https://github.com/ashtonfang1/ryze-hacks-2026/blob/main/submission/cognipace-demo.mp4
 

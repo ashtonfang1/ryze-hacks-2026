@@ -96,6 +96,18 @@ const caption = async (text) => {
   }, text);
 };
 
+const softClose = async (close, ms = 340) => {
+  // Fade the overlay before it unmounts, so panels never vanish in one frame.
+  await page.evaluate((duration) => {
+    document.querySelectorAll('.overlay').forEach((node) => {
+      node.style.transition = `opacity ${duration}ms cubic-bezier(.4,0,.2,1)`;
+      node.style.opacity = '0';
+    });
+  }, ms);
+  await page.waitForTimeout(ms + 40);
+  await close();
+};
+
 const wipeIn = async () => {
   await page.evaluate(() => document.getElementById('demo-wipe')?.classList.add('in'));
   await page.waitForTimeout(560);
@@ -110,7 +122,7 @@ const navigate = async (locator) => {
   await hover(locator);
   await wipeIn();
   await locator.click({ force: true });
-  await page.waitForTimeout(140);
+  await page.waitForTimeout(340);
   await wipeOut();
 };
 
@@ -141,6 +153,8 @@ const setChapter = async (index) => {
 };
 
 const style = `
+/* Blur layers force slow repaints in the capture, which shows as judder. */
+.overlay, .modal, .palette, .topbar, .sheet { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 #demo-cursor {
   position: fixed; left: 0; top: 0; width: 26px; height: 26px; margin: -4px 0 0 -3px;
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M5 2.6 L19 12.4 L12.5 13.2 L16.1 20.1 L13.4 21.4 L9.9 14.4 L5.4 18.3 Z' fill='%2317594a' stroke='%23fdfbf6' stroke-width='1.5' stroke-linejoin='round'/></svg>") no-repeat 0 0 / 26px 26px;
@@ -259,7 +273,9 @@ const style = `
 }
 #demo-end.on { opacity: 1; }
 #demo-end .de-inner { text-align: center; display: grid; gap: 16px; justify-items: center; padding: 46px 64px;
-  background: #fffdf8; border: 1px solid #e2dbca; border-radius: 26px; box-shadow: 0 24px 60px rgba(40,44,38,.12); }
+  background: #fffdf8; border: 1px solid #e2dbca; border-radius: 26px; box-shadow: 0 24px 60px rgba(40,44,38,.12);
+  animation: end-breathe 16s cubic-bezier(.4,0,.2,1) .8s both; }
+@keyframes end-breathe { from { transform: scale(1); } to { transform: scale(1.03); } }
 #demo-end .de-inner > * { opacity: 0; transform: translateY(18px); }
 #demo-end.on .de-inner > * { animation: de-up 1.1s cubic-bezier(.4,0,.2,1) forwards; }
 #demo-end.on .de-mark { animation-delay: .2s; }
@@ -429,10 +445,9 @@ async function main() {
 
   await step('today', async () => {
     await setChapter(0);
-    await at('today', 0.2);
+    await at('today', 0.1);
     await caption(null);
-    await at('today', 0.5);
-    await tap(page.getByRole('button', { name: /Start my plan/ }));
+    await softClose(() => tap(page.getByRole('button', { name: /Start my plan/ })));
     await page.waitForSelector('.floor-strip', { timeout: 15000 });
     await at('today', 5.8);
     await caption(byId.today.caption);
@@ -478,21 +493,24 @@ async function main() {
     await at('card', 14.0);
     await tap(page.locator('section[aria-labelledby="bridge-title"] button.chip').first());
     await page.waitForSelector('[role="dialog"]', { timeout: 8000 });
-    await at('card', 20.4);
-    await tap(page.locator('button[aria-label="Close"]'));
+    await at('card', 19.8);
+    await softClose(() => tap(page.locator('button[aria-label="Close"]')));
     await at('card', 24.6);
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    await pause(1.8);
+    await pause(1.6);
+    await at('card', 26.2);
+    await hover(page.locator('.notes-card'));
+    await ring(page.locator('.notes-card'), 2000);
+    await at('card', 29.4);
+    await navigate(page.locator('a.side-link[href="#/practice"]'));
+    await page.waitForSelector('label.option', { timeout: 15000 });
   });
 
   await step('practice', async () => {
     await setChapter(2);
-    await at('practice', 0.4);
+    await at('practice', 0.45);
     await caption(null);
-    await at('practice', 0.8);
-    await navigate(page.locator('a.side-link[href="#/practice"]'));
-    await page.waitForSelector('label.option', { timeout: 15000 });
-    await ring(page.locator('.options'), 4200);
+    await ring(page.locator('.options'), 4600);
     await at('practice', 3.6);
     await tap(page.locator('label.option').nth(1));
     await at('practice', 5.6);
@@ -568,8 +586,8 @@ async function main() {
       const cursor = document.getElementById('demo-cursor');
       if (cursor) cursor.style.display = 'none';
     });
-    await at('close', 0.8);
-    await page.keyboard.press('Escape').catch(() => {});
+    await at('close', 0.35);
+    await softClose(() => page.keyboard.press('Escape').catch(() => {}));
     await caption(null);
     await page.evaluate(() => {
       const node = document.createElement('div');
@@ -594,7 +612,6 @@ async function main() {
   await browser.close();
   if (video && !DRY) {
     const raw = await video.path();
-    fs.writeFileSync(path.join(HERE, 'raw-path.txt'), raw);
     console.log(`video: ${raw}`);
   }
   fs.writeFileSync(path.join(HERE, 'load-offset.txt'), loadOffset.toFixed(3));
