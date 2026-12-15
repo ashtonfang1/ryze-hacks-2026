@@ -112,7 +112,7 @@ npm run typecheck
 
 ### Live site
 
-<https://cognipace-ol9ycm.freebuff.site> is a Freebuff Sites deploy. It serves `dist/` through a small static Worker in `site/worker.js` (manifest: `site.manifest.json`). Run `npm run build`, then deploy `dist/` with the Freebuff Sites tool.
+<https://cognipace-ol9ycm.freebuff.site> is a Freebuff Sites deploy. It serves `dist/` through a small static Worker in `site/worker.js` (manifest: `site.manifest.json`; site ID and URLs: `site/site.json`). Run `npm run build`, then deploy `dist/` with the Freebuff Sites tool.
 
 ### Optional: Gemini
 
@@ -200,6 +200,12 @@ Paste these into the Devpost form.
 - Live app: https://cognipace-ol9ycm.freebuff.site
 - Code: https://github.com/ashtonfang1/ryze-hacks-2026
 
+**Additional info (for judges and organizers)**
+
+- Category: Accessible Education (one choice only; Student Wellbeing and Productivity also fits)
+- Ryze Submission ID: RYZE-J5GDUA
+- GitHub Repo/ The Live App: https://cognipace-ol9ycm.freebuff.site
+
 **About the project** (paste into the Devpost "Project Story" box)
 
 Paste the whole story from [`submission/devpost-story.md`](submission/devpost-story.md). It is ready as is, with no placeholders.
@@ -220,7 +226,7 @@ For the Devpost video field, follow the upload steps in [`submission/devpost-for
 
 **Story, form fields and gallery**
 
-`submission/devpost-story.md` is the final "Project Story" text, ready to paste. `submission/devpost-form.md` lists the "Built with" tags, the "Try it out" links, the tools list, the gallery images in upload order and the video upload steps. Gallery images are in `submission/media/` (1440 × 960, 3:2, each under 0.4 MB).
+`submission/devpost-story.md` is the final "Project Story" text, ready to paste. `submission/devpost-form.md` lists the Additional info values (category, Ryze Submission ID, live app link), the "Built with" tags, the "Try it out" links, the tools list, the gallery images in upload order and the video upload steps. Gallery images are in `submission/media/` (1440 × 960, 3:2, each under 0.4 MB).
 
 To rebuild the video:
 

@@ -1,0 +1,8 @@
+{
+  "name": "CogniPace",
+  "siteId": "fb0e84b8-73fc-49b1-8f70-4f295868bb29",
+  "productionUrl": "https://cognipace-ol9ycm.freebuff.site",
+  "previewUrl": "https://cognipace-ol9ycm-preview.freebuff.site",
+  "manifest": "site.manifest.json",
+  "worker": "site/worker.js"
+}

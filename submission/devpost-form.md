@@ -1,14 +1,22 @@
 # CogniPace — Devpost form sheet
 
-Field values for the Devpost "Project details" step. The story has its own file.
+Field values for the Devpost "Project details" and "Additional info" steps. The story has its own file.
 
 ## Other steps
 
 Project name, elevator pitch and short description are in [`README.md`](../README.md) under "Submission copy".
 
+## Additional info (for judges and organizers)
+
+The Devpost "Additional info" step has three fields:
+
+- **Which category are you submitting under?** — select `Accessible Education`. It is one choice only; `Student Wellbeing and Productivity` is the other close fit.
+- **Ryze Submission ID** — paste `RYZE-J5GDUA`.
+- **GitHub Repo/ The Live App** — paste `https://cognipace-ol9ycm.freebuff.site`. The repository link `https://github.com/ashtonfang1/ryze-hacks-2026` also works in this field.
+
 ## Before you submit
 
-- **Ryze Submission ID** — copy it from your Ryze registration at ryzeapp.org/hackathon. The hackathon brief asks for it in the Devpost "Ryze Submission ID" field.
+- **Ryze Submission ID** — `RYZE-J5GDUA`. Paste it into the "Ryze Submission ID" field in the Devpost "Additional info" step.
 - **Video demo link** — needs a YouTube or Vimeo URL. See the last section.
 
 ## Project Story ("About the project")
