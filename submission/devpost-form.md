@@ -1,0 +1,79 @@
+# CogniPace — Devpost form sheet
+
+Field values for the Devpost "Project details" step. The story has its own file.
+
+## Other steps
+
+Project name, elevator pitch and short description are in [`README.md`](../README.md) under "Submission copy".
+
+## Before you submit
+
+- **Ryze Submission ID** — copy it from your Ryze registration at ryzeapp.org/hackathon. The hackathon brief asks for it in the Devpost "Ryze Submission ID" field.
+- **Video demo link** — needs a YouTube or Vimeo URL. See the last section.
+
+## Project Story ("About the project")
+
+Paste the whole of [`devpost-story.md`](devpost-story.md). It has no notes and no placeholders.
+
+## Built with
+
+Add these tags one at a time. Limit: 25 tags, 64 characters each.
+
+- React
+- TypeScript
+- Vite
+- CSS
+- SVG
+- Web Speech API
+- Service Worker
+- localStorage
+- Progressive Web App
+- Google Gemini API
+- Vitest
+- GitHub
+- Accessibility
+- Offline First
+- Spaced Repetition
+
+## "Try it out" links
+
+- `https://github.com/ashtonfang1/ryze-hacks-2026` — public repository. The README gives the run steps: `npm install`, then `npm run dev`.
+
+No public demo site is hosted yet. The repository link meets the brief ("a public link to your code repository or a working demo link").
+
+## Image gallery
+
+All five files are in one zip: [`cognipace-gallery.zip`](cognipace-gallery.zip) (1.1 MB). Devpost accepts only JPG, PNG or GIF in the gallery, so unzip it first, then select all five files at once in the upload box.
+
+Upload these files from `submission/media/` in this order. Each is a PNG at 1440 × 960 (3:2) and under 0.4 MB. Limits: 5 MB per file, 15 files.
+
+| Order | File | What it shows |
+| --- | --- | --- |
+| 1 | `01-today.png` | Today: one real minute, or one check, is a full day. |
+| 2 | `02-breath.png` | One-breath view: the whole idea in one sentence. |
+| 3 | `03-map.png` | The hand-drawn idea map for glycolysis. |
+| 4 | `04-practice.png` | A low-energy recall check with two choices. |
+| 5 | `05-progress.png` | Progress: floor days, checks and the review forecast. |
+
+## Tools, APIs and AI models
+
+React 19, TypeScript, Vite, hand-written CSS, inline SVG, Web Speech API, localStorage, a service worker, Vitest, and Google Gemini 2.5 Flash (optional; adds analogies, translation and deck polish). AI coding assistance for the build. Playwright, Edge TTS and ffmpeg were used only to make the demo video.
+
+## Video demo link
+
+Devpost embeds the video only from YouTube or Vimeo. The copy on GitHub does not fill this field, so upload `submission/cognipace-demo.mp4` by hand.
+
+1. Upload the file to YouTube or Vimeo. It is 3:00 long, 1920 × 1080 and 10 MB. The brief allows up to 3 minutes.
+2. Set it to Public or Unlisted.
+3. Paste the link into "Video demo link".
+
+Suggested YouTube title:
+
+> CogniPace — Study at the energy you have (3-minute demo)
+
+Suggested YouTube description:
+
+> CogniPace is a study app for students who are too low on energy to start. One real minute counts as a full day. Built for Ryze Hacks 2026.
+> Code: https://github.com/ashtonfang1/ryze-hacks-2026
+
+Repo copy of the video: https://github.com/ashtonfang1/ryze-hacks-2026/blob/main/submission/cognipace-demo.mp4

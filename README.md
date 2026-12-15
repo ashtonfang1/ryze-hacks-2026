@@ -189,33 +189,25 @@ Paste these into the Devpost form.
 
 > Most study apps assume you are at 100%. CogniPace starts at the energy you actually have. Every idea has three reading depths, every day has a floor, and every check schedules the next review. Built for students who are too tired, too anxious or too overloaded to start.
 
-**About the project** (paste into the Devpost write-up)
+**About the project** (paste into the Devpost "Project Story" box)
 
-*The problem.* Study apps assume a student at 100%. Real students open them at 30% — after school, after a shift, after a bad day. The wall of text feels impossible, the tab closes, and the app calls it a broken streak. The tool did not fail because the student was lazy. It failed because the tool had one setting.
-
-*What it does.* CogniPace asks for your energy first. Three reading depths change the card, the check and the sprint length, never the idea or the exam words. One-breath view folds any card to one sentence in place, with read-aloud, and unfolds again. A day has a floor: one real minute in Learn or Practice, or one check, is a complete day. Every correct check moves the concept along a 1 → 3 → 7 → 14 → 30 → 60 day ladder; a miss returns in ten minutes. Notes or a text file become a deck on the device. No account, works offline, installs like an app.
-
-*How it was built.* React 19, TypeScript and Vite, with one hand-written design system and inline SVG idea maps. A pure planning module holds the floor rule, review ladder, calendar-day streaks, forecast and backup check, with 22 unit tests pinned to a DST timezone. The URL carries the deck and concept, so a link and the back button both work. Gemini is optional and only adds analogies, translation and deck polish.
-
-*What was hard.* Load is not difficulty. A low-battery mode must not be a dumber lesson, so every concept carries three authored layers and the same exam vocabulary at each depth. The floor also had to be honest, so the app logs real study minutes and counts a day only when one exists.
-
-*What is next.* Shared decks for a class, a calendar view, and more language pairs.
+Paste the whole story from [`submission/devpost-story.md`](submission/devpost-story.md). It is ready as is, with no placeholders.
 
 **Tools, APIs and models**
 
-> React 19, TypeScript, Vite, hand-written CSS, inline SVG, Web Speech API, localStorage, a service worker. Optional Google Gemini for analogies, translation and deck polish. AI coding assistance for the build.
+Paste the list from the "Tools, APIs and AI models" section of [`submission/devpost-form.md`](submission/devpost-form.md). It names the optional model: Google Gemini 2.5 Flash.
 
 **Video**
 
-`submission/cognipace-demo.mp4` — 3:00, 1920 × 1080, 9.7 MB. A real recording of the app: an animated title card, a calm voice track, a quiet music bed, captions, a chapter rail, soft warm rings on each key element, slow cream page wipes and a closing card.
+`submission/cognipace-demo.mp4` — 3:00, 1920 × 1080, 10 MB. A real recording of the app: an animated title card, a calm voice track, a quiet music bed, captions, a chapter rail, soft warm rings on each key element, slow cream page wipes and a closing card.
 
 Watch it in the repo: https://github.com/ashtonfang1/ryze-hacks-2026/blob/main/submission/cognipace-demo.mp4
 
-For the Devpost video field, upload the same file to YouTube or Vimeo and paste that link.
+For the Devpost video field, follow the upload steps in [`submission/devpost-form.md`](submission/devpost-form.md).
 
-**Story, gallery and links**
+**Story, form fields and gallery**
 
-`submission/devpost-story.md` holds the full write-up, the tag list and the media order. Gallery images are in `submission/media/` (1440 × 960).
+`submission/devpost-story.md` is the final "Project Story" text, ready to paste. `submission/devpost-form.md` lists the "Built with" tags, the "Try it out" link, the tools list, the gallery images in upload order and the video upload steps. Gallery images are in `submission/media/` (1440 × 960, 3:2, each under 0.4 MB).
 
 To rebuild the video:
 

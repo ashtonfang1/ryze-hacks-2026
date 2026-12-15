@@ -1,9 +1,3 @@
-# CogniPace — Devpost story
-
-Paste the sections below into the Devpost "About the project" box. The tag list goes into "Built with". The code link and the video file link are live. Set `VIDEO_URL` and `DEMO_URL` before you submit.
-
----
-
 ## Inspiration
 
 Most study apps are built for the best version of a student: rested, focused, at a desk with forty-five minutes free.
@@ -36,7 +30,7 @@ React 19, TypeScript and Vite, with one hand-written design system and inline SV
 
 The planning logic is pure TypeScript with 20 unit tests pinned to a DST timezone, plus 2 tests for the drawing map. The planner covers the floor rule, the review ladder, calendar-day streaks, the 28-day grid, the seven-day forecast and backup validation.
 
-State lives in `localStorage`. A hash router carries the deck, the concept and the view, so every idea has a link and the back button works. A service worker caches the app shell. Gemini is optional and only adds fresh analogies, translation and deck polish. With no key, every screen still works.
+State lives in `localStorage`. A hash router carries the deck, the concept and the view, so every idea has a link and the back button works. A service worker caches the app shell. I built the interface, engine and three decks for this project with AI coding assistance. At runtime, Gemini is optional and only adds fresh analogies, translation and deck polish. With no key, every screen still works.
 
 Accessibility is part of the product, not a settings page: four colour surfaces, three text sizes, bionic reading, a real dyslexia-friendly typeface, read-aloud, a glossary bridge in Spanish, Hindi, Mandarin, French and Arabic, a two-choice check, a breathing reset, and full keyboard support.
 
@@ -58,25 +52,8 @@ I also learned that a small win has to be visible. "Today counts." does more for
 
 Shared decks for a class, a calendar view for exam week, and more language pairs. I also want a teacher view that shows who is stuck, without showing who broke a streak.
 
-## Built with
+## Try it
 
-Paste these into the "Built with" tag field:
+The code is on GitHub: [ashtonfang1/ryze-hacks-2026](https://github.com/ashtonfang1/ryze-hacks-2026). Run it locally with `npm install`, then `npm run dev`, and open `http://localhost:3000`. Node 22 or newer. No account, no server and no API key are needed.
 
-`React` · `TypeScript` · `Vite` · `CSS` · `SVG` · `Web Speech API` · `Service Worker` · `localStorage` · `Progressive Web App` · `Google Gemini API` · `Vitest` · `GitHub`
-
-## Links
-
-- Demo site: `DEMO_URL` — deploy `dist/` to any static host (Netlify, Cloudflare Pages, GitHub Pages).
-- Code: https://github.com/ashtonfang1/ryze-hacks-2026
-- Video file: https://github.com/ashtonfang1/ryze-hacks-2026/blob/main/submission/cognipace-demo.mp4
-- Video (Devpost field): `VIDEO_URL` — upload the same `cognipace-demo.mp4` to YouTube or Vimeo, then paste that link.
-
-## Media
-
-Devpost crops to 3:2, so the versions in `submission/media/` are already sized for the gallery:
-
-1. `01-today.png` — the floor on Today
-2. `02-breath.png` — one-breath view
-3. `03-map.png` — a hand-drawn idea map
-4. `04-practice.png` — a low-energy two-choice check
-5. `05-progress.png` — floor days and the review forecast
+Built for Ryze Hacks 2026 — Accessible Education + Student Wellbeing and Productivity.
