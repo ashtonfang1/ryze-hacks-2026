@@ -61,11 +61,13 @@ React 19, TypeScript, Vite, hand-written CSS, inline SVG, Web Speech API, localS
 
 ## Video demo link
 
-Devpost embeds the video only from YouTube or Vimeo. The copy on GitHub does not fill this field, so upload `submission/cognipace-demo.mp4` by hand.
+Devpost embeds the video only from YouTube or Vimeo. The copy on GitHub does not fill this field, so upload `submission/cognipace-demo.mp4` by hand. This is the 4K master. If you already uploaded the old 1080p file, upload this one as a new video and use its link.
 
-1. Upload the file to YouTube or Vimeo. It is 3:00 long, 1920 × 1080 and 10 MB. The brief allows up to 3 minutes.
+1. Upload the file to YouTube or Vimeo. It is 3:00 long, 3840 × 2160 (4K) and 89 MB. The brief allows up to 3 minutes.
 2. Set it to Public or Unlisted.
-3. Paste the link into "Video demo link".
+3. Wait until YouTube finishes processing the 4K version. This can take several minutes after the video appears.
+4. On the watch page, click the gear icon, open Quality, and choose 2160p. "Auto" can pick a lower quality in full screen. Keep 2160p in theater and full-screen mode.
+5. Paste the link into "Video demo link".
 
 Suggested YouTube title:
 

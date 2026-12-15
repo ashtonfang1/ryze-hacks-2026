@@ -199,11 +199,13 @@ Paste the list from the "Tools, APIs and AI models" section of [`submission/devp
 
 **Video**
 
-`submission/cognipace-demo.mp4` — 3:00, 1920 × 1080, 10 MB. A real recording of the app: an animated title card, a calm voice track, a quiet music bed, captions, a chapter rail, soft warm rings on each key element, slow cream page wipes and a closing card.
+`submission/cognipace-demo.mp4` — 3:00, 3840 × 2160 (4K), 25 fps, 89 MB. A real recording of the app: an animated title card, a calm voice track, a quiet music bed, captions, a chapter rail, soft warm rings on each key element, slow cream page wipes and a closing card.
+
+The capture is 1080p. The master upscales it with Lanczos to 4K and encodes at x264 CRF 13, with stereo 48 kHz audio at the same −14.8 LUFS. A 4K upload makes YouTube serve its 2160p VP9/AV1 stream instead of a low-bitrate 1080p one.
 
 Watch it in the repo: https://github.com/ashtonfang1/ryze-hacks-2026/blob/main/submission/cognipace-demo.mp4
 
-For the Devpost video field, follow the upload steps in [`submission/devpost-form.md`](submission/devpost-form.md).
+For the Devpost video field, follow the upload steps in [`submission/devpost-form.md`](submission/devpost-form.md). After upload, wait for YouTube to finish 4K processing, then choose 2160p in the quality menu.
 
 **Story, form fields and gallery**
 
@@ -226,13 +228,20 @@ FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())") 
 TRIM=$(cat submission/demo/load-offset.txt)   # the recorder writes this
 $FF -ss "$TRIM" -i submission/demo/raw/*.webm \
   -i submission/demo/narration.wav -t 180 \
-  -filter_complex "[0:v]fps=25,tpad=stop_mode=clone:stop_duration=4[v];\
-[1:a]volume=8dB,alimiter=limit=0.72:level=0[a]" \
-  -map "[v]" -map "[a]" -c:v libx264 -preset veryfast -crf 19 \
-  -c:a aac -b:a 192k -ar 44100 -movflags +faststart -shortest submission/cognipace-demo.mp4
+  -filter_complex "[0:v]fps=25,scale=3840:2160:flags=lanczos+accurate_rnd+full_chroma_int,\
+setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv,\
+tpad=stop_mode=clone:stop_duration=4,format=yuv420p[v];\
+[1:a]volume=8dB,alimiter=limit=0.72:level=0,pan=stereo|c0=c0|c1=c0,\
+aresample=48000:resampler=soxr:precision=28,volume=-3dB[a]" \
+  -map "[v]" -map "[a]" -c:v libx264 -preset slow -crf 13 -profile:v high -level 5.1 \
+  -g 50 -keyint_min 25 -color_primaries bt709 -color_trc bt709 -colorspace bt709 \
+  -color_range tv -c:a aac -b:a 320k -ar 48000 -ac 2 -movflags +faststart \
+  submission/cognipace-demo.mp4
 ```
 
 `alimiter` must run with `level=0`. With its default auto level it lifts the peaks back to 0 dBFS and the track clips.
+
+The raw capture is 1080p at 25 fps. Upscaling to 4K with Lanczos makes YouTube use its 2160p VP9/AV1 streams. The audio becomes dual-mono stereo at 48 kHz; the −3 dB trim keeps the integrated loudness at −14.8 LUFS. The encode takes about 8 minutes on two cores.
 
 
 Edge TTS needs a network connection. Playwright, Edge TTS and ffmpeg are only for the demo video; the app itself needs none of them.
