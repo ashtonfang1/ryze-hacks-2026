@@ -54,6 +54,8 @@ Shared decks for a class, a calendar view for exam week, and more language pairs
 
 ## Try it
 
-The code is on GitHub: [ashtonfang1/ryze-hacks-2026](https://github.com/ashtonfang1/ryze-hacks-2026). Run it locally with `npm install`, then `npm run dev`, and open `http://localhost:3000`. Node 22 or newer. No account, no server and no API key are needed.
+Try it live: [cognipace-ol9ycm.freebuff.site](https://cognipace-ol9ycm.freebuff.site). No account and no API key are needed; your data stays in your browser.
+
+The code is on GitHub: [ashtonfang1/ryze-hacks-2026](https://github.com/ashtonfang1/ryze-hacks-2026). Run it locally with `npm install`, then `npm run dev`, and open `http://localhost:3000`. Node 22 or newer.
 
 Built for Ryze Hacks 2026 — Accessible Education + Student Wellbeing and Productivity.

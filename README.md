@@ -63,7 +63,7 @@ Need less in the moment? **One-breath view** on Learn collapses the current card
 - Keyboard navigation, skip link, visible focus, ARIA live announcements, focus-trapped dialogs, a two-choice mode and a 60-second reset.
 - A real `prefers-reduced-motion` and in-app reduced-motion switch.
 
-**12. Honest by design, and installable.** Progress, notes and settings stay in `localStorage`. There is no account, no server, no tracking, and no key in the repository. Fonts are self-hosted, a service worker caches the app shell, and the web manifest makes it installable like an app.
+**12. Honest by design, and installable.** Progress, notes and settings stay in `localStorage`. There is no account, no backend, no tracking, and no key in the repository. Fonts are self-hosted, a service worker caches the app shell, and the web manifest makes it installable like an app.
 
 ## The app
 
@@ -84,6 +84,8 @@ CogniPace is a multi-page app, not one long scroll. A persistent sidebar on desk
 Routes are hash-based (`#/learn`, `#/practice`) so the app works on any static host with no server rewrite. Deep links include the deck and concept (`#/learn/preset-bio-atp/2`) and the practice tab (`#/practice?tab=feynman`).
 
 ## Try it
+
+**Live demo:** <https://cognipace-ol9ycm.freebuff.site> — open it in any browser. No account and no API key are needed, and all data stays in your browser.
 
 The app ships with three complete decks:
 
@@ -107,6 +109,10 @@ npm run build      # typecheck + production build
 npm test           # 22 unit tests for the floor, review schedule, DST-safe streak/grid, forecast, backup and drawing map
 npm run typecheck
 ```
+
+### Live site
+
+<https://cognipace-ol9ycm.freebuff.site> is a Freebuff Sites deploy. It serves `dist/` through a small static Worker in `site/worker.js` (manifest: `site.manifest.json`). Run `npm run build`, then deploy `dist/` with the Freebuff Sites tool.
 
 ### Optional: Gemini
 
@@ -189,6 +195,11 @@ Paste these into the Devpost form.
 
 > Most study apps assume you are at 100%. CogniPace starts at the energy you actually have. Every idea has three reading depths, every day has a floor, and every check schedules the next review. Built for students who are too tired, too anxious or too overloaded to start.
 
+**Try it out links**
+
+- Live app: https://cognipace-ol9ycm.freebuff.site
+- Code: https://github.com/ashtonfang1/ryze-hacks-2026
+
 **About the project** (paste into the Devpost "Project Story" box)
 
 Paste the whole story from [`submission/devpost-story.md`](submission/devpost-story.md). It is ready as is, with no placeholders.
@@ -209,7 +220,7 @@ For the Devpost video field, follow the upload steps in [`submission/devpost-for
 
 **Story, form fields and gallery**
 
-`submission/devpost-story.md` is the final "Project Story" text, ready to paste. `submission/devpost-form.md` lists the "Built with" tags, the "Try it out" link, the tools list, the gallery images in upload order and the video upload steps. Gallery images are in `submission/media/` (1440 × 960, 3:2, each under 0.4 MB).
+`submission/devpost-story.md` is the final "Project Story" text, ready to paste. `submission/devpost-form.md` lists the "Built with" tags, the "Try it out" links, the tools list, the gallery images in upload order and the video upload steps. Gallery images are in `submission/media/` (1440 × 960, 3:2, each under 0.4 MB).
 
 To rebuild the video:
 

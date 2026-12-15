@@ -37,9 +37,12 @@ Add these tags one at a time. Limit: 25 tags, 64 characters each.
 
 ## "Try it out" links
 
+Add both links:
+
+- `https://cognipace-ol9ycm.freebuff.site` — live app. No account and no API key are needed. All data stays in the browser.
 - `https://github.com/ashtonfang1/ryze-hacks-2026` — public repository. The README gives the run steps: `npm install`, then `npm run dev`.
 
-No public demo site is hosted yet. The repository link meets the brief ("a public link to your code repository or a working demo link").
+The brief asks for "a public link to your code repository or a working demo link". These give both.
 
 ## Image gallery
 
@@ -76,6 +79,7 @@ Suggested YouTube title:
 Suggested YouTube description:
 
 > CogniPace is a study app for students who are too low on energy to start. One real minute counts as a full day. Built for Ryze Hacks 2026.
+> Live demo: https://cognipace-ol9ycm.freebuff.site
 > Code: https://github.com/ashtonfang1/ryze-hacks-2026
 
 Repo copy of the video: https://github.com/ashtonfang1/ryze-hacks-2026/blob/main/submission/cognipace-demo.mp4
